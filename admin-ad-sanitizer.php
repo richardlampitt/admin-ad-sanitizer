@@ -5,7 +5,7 @@ defined('ABSPATH') || exit; // exit if accessed directly.
 /*
  * Plugin Name: Admin Advertisement Sanitizer
  * Description: Hides in the administration area: obnoxious advertisements & upsells, notices hijacked for advertisements, disingenuous bait-and-switches, review nags, and other egregious distractions.
- * Version: 1.14.8.1
+ * Version: 1.14.8.2
  * License: GPL3+
  * Requires PHP: 7.4
  * Requires at least: 5.0
@@ -13,6 +13,7 @@ defined('ABSPATH') || exit; // exit if accessed directly.
 
 /*
  * Changelog:
+ * 1.14.8.2  - Bugfix: Fix undismissible notice.
  * 1.14.8.1  - Tweak: Apply order to some selectors.
  * 1.14.8.0  - Added: Remove WooCommerce Advanced Accounts review nag.
  * 1.14.7.1  - Added: Remove Event Manager update notification upsell hijacks.
@@ -647,6 +648,7 @@ class Admin_Ad_Sanitizer {
         box-sizing: content-box; /* for enforcing min-height that matches font size */
         display: flex !important;
         gap: 0.125em !important;
+        max-width: 98%;
         background: #fefefe !important;
         border: 1px solid #c3c4c7fe !important;
         border-left-color: var(--wp-admin-theme-color, #72aee6fe) !important;
@@ -660,12 +662,12 @@ class Admin_Ad_Sanitizer {
           border-block: none !important;
           border-inline-end: none !important;
           box-shadow: none !important;
+        }
 
-          &.notice-success,
-          &.updated {
-            border-left-color: var(--wp-admin-theme-updated-color, #4ab866);
-            background-color: #eff9f1 !important;
-          }
+        .admin-color-modern &.notice-success,
+        .admin-color-modern &.updated {
+          border-left-color: var(--wp-admin-theme-updated-color, #4ab866);
+          background-color: #eff9f1 !important;
         }
 
         & div {
@@ -673,7 +675,7 @@ class Admin_Ad_Sanitizer {
           font-size: 0 !important;
         }
 
-        & :not(div):not(.notice-dismiss) {
+        & :not(div):not(.notice-dismiss):not([href*="dismissForever"]):not([href*="dismiss-forever"]) {
           display: none !important;
         }
 
@@ -887,7 +889,8 @@ class Admin_Ad_Sanitizer {
         }
 
         &::after {
-          content: "This notice is unimportant and can be dismissed."
+          /*content: "This notice is unimportant and can be dismissed."*/
+          content: "Plugin updated."
         }
       }
 
