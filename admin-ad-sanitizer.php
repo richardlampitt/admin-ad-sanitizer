@@ -5,7 +5,7 @@ defined('ABSPATH') || exit; // exit if accessed directly.
 /*
  * Plugin Name: Admin Advertisement Sanitizer
  * Description: Hides in the administration area: obnoxious advertisements & upsells, notices hijacked for advertisements, disingenuous bait-and-switches, review nags, and other egregious distractions.
- * Version: 1.14.8.2
+ * Version: 1.14.8.4
  * License: GPL3+
  * Requires PHP: 7.4
  * Requires at least: 5.0
@@ -13,6 +13,8 @@ defined('ABSPATH') || exit; // exit if accessed directly.
 
 /*
  * Changelog:
+ * 1.14.8.4  - Bugfix: Fix insufficient spacing on some notices, causing the close button to overlap with text.
+ * 1.14.8.3  - Bugfix: Fix undismissible notice.
  * 1.14.8.2  - Bugfix: Fix undismissible notice.
  * 1.14.8.1  - Tweak: Apply order to some selectors.
  * 1.14.8.0  - Added: Remove WooCommerce Advanced Accounts review nag.
@@ -654,7 +656,7 @@ class Admin_Ad_Sanitizer {
         border-left-color: var(--wp-admin-theme-color, #72aee6fe) !important;
         border-left-width: 4px !important;
         box-shadow: 0 1px 1px #0000000a !important;
-        padding: 0.5rem 0.75rem !important;
+        padding: 0.5rem 1.5rem 0.5rem 0.75rem !important;
         min-height: 1.5em !important;
 
         .admin-color-modern & {
@@ -675,7 +677,7 @@ class Admin_Ad_Sanitizer {
           font-size: 0 !important;
         }
 
-        & :not(div):not(.notice-dismiss):not([href*="dismissForever"]):not([href*="dismiss-forever"]) {
+        & :not(div):not(.notice-dismiss):not([href*="dismissForever"]):not([href*="dismiss-forever"]):not([onclick*="dismissForever"]):not([onclick*="dismiss-forever"]) {
           display: none !important;
         }
 
