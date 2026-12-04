@@ -5,7 +5,7 @@ defined('ABSPATH') || exit; // exit if accessed directly.
 /*
  * Plugin Name: Admin Advertisement Sanitizer
  * Description: Hides in the administration area: obnoxious advertisements & upsells, notices hijacked for advertisements, disingenuous bait-and-switches, review nags, and other egregious distractions.
- * Version: 1.14.8.5
+ * Version: 1.14.9.0
  * License: GPL3+
  * Requires PHP: 7.4
  * Requires at least: 5.0
@@ -13,6 +13,7 @@ defined('ABSPATH') || exit; // exit if accessed directly.
 
 /*
  * Changelog:
+ * 1.14.9.0  - Added: Remove Astra review nag.
  * 1.14.8.5  - Bugfix: Fix insufficient spacing on some notices, causing the close button to overlap with text.
  * 1.14.8.4  - Bugfix: Fix insufficient spacing on some notices, causing the close button to overlap with text.
  * 1.14.8.3  - Bugfix: Fix undismissible notice.
@@ -777,6 +778,9 @@ class Admin_Ad_Sanitizer {
       }
 
       /* ----------------------------- */
+
+      /* cookie-law-info  ----------------------- */
+      .astra-notice[class*="rating-notice"],
 
       /* cookie-law-info  ----------------------- */
       #wbte_accessibility_banner,
